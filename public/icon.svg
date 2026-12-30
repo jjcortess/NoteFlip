@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="card">
+      <rect x="82" y="82" width="348" height="348" rx="64" />
+    </clipPath>
+    <clipPath id="topLeft">
+      <polygon points="82,82 430,82 82,430" />
+    </clipPath>
+    <clipPath id="bottomRight">
+      <polygon points="430,82 430,430 82,430" />
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="#121214" />
+
+  <g clip-path="url(#card)">
+    <g clip-path="url(#topLeft)">
+      <rect x="82" y="82" width="348" height="348" fill="#F4F4F6" />
+      <path
+        d="M 132 308 C 190 175, 250 175, 380 212"
+        fill="none"
+        stroke="#18181B"
+        stroke-width="26"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <g clip-path="url(#bottomRight)">
+      <rect x="82" y="82" width="348" height="348" fill="#1F2028" />
+      <path
+        d="M 132 308 C 190 175, 250 175, 380 212"
+        fill="none"
+        stroke="#38BDF8"
+        stroke-width="26"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <line
+      x1="430"
+      y1="82"
+      x2="82"
+      y2="430"
+      stroke="#3F3F46"
+      stroke-width="6"
+    />
+  </g>
+
+  <rect
+    x="82"
+    y="82"
+    width="348"
+    height="348"
+    rx="64"
+    fill="none"
+    stroke="#3F3F46"
+    stroke-width="8"
+  />
+</svg>
