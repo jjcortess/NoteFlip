@@ -13,8 +13,11 @@
   body,
   #root {
     height: 100%;
+    height: 100dvh;
+    width: 100%;
     margin: 0;
     padding: 0;
+    overflow: hidden;
     background-color: #121214;
     color: #f4f4f6;
     overscroll-behavior: none;
@@ -22,7 +25,107 @@
     user-select: none;
     -webkit-touch-callout: none;
     touch-action: manipulation;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
-      Roboto, Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+      "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
+}
+
+/* Fondos de papel simulados (100 % CSS puro, cero assets externos) */
+.paper-dark-dotted {
+  background-color: #121214;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.16) 1.15px, transparent 1.25px);
+  background-size: 22px 22px;
+  background-position: 11px 11px;
+}
+
+.paper-dark-grid {
+  background-color: #121214;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.paper-light-plain {
+  background-color: #ffffff;
+  background-image: none;
+}
+
+/* Damero neutro de tono medio donde destacan a la vez tinta blanca (#FFF) y negra (#000) */
+.paper-checkerboard {
+  background-color: #52525b;
+  background-image:
+    linear-gradient(45deg, #686873 25%, transparent 25%),
+    linear-gradient(-45deg, #686873 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #686873 75%),
+    linear-gradient(-45deg, transparent 75%, #686873 75%);
+  background-size: 20px 20px;
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0;
+}
+
+/* Sliders táctiles iPad-first (objetivo táctil >= 44px para dedo y Apple Pencil) */
+input[type="range"].noteflip-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+  touch-action: pan-y;
+}
+
+input[type="range"].noteflip-slider:focus {
+  outline: none;
+}
+
+input[type="range"].noteflip-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+input[type="range"].noteflip-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 120ms ease;
+}
+
+input[type="range"].noteflip-slider:active::-webkit-slider-thumb {
+  transform: scale(1.08);
+  background: #f0f9ff;
+}
+
+input[type="range"].noteflip-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+input[type="range"].noteflip-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Evita callout contextual iOS/iPadOS en el botón de mantener pulsado */
+.no-touch-callout {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
 }
